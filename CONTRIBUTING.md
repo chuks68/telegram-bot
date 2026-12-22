@@ -39,6 +39,7 @@ npm run scan:secrets  # fail-fast scan for secret-shaped strings (CI runs it fir
 npm run typecheck     # no-emit TypeScript check (tsc -p tsconfig.json --noEmit)
 npm run build         # compile src/ -> dist/
 npm test              # build, then run every tests/*.test.mjs with node's built-in runner
+npm run test:coverage # run tests under c8 and enforce the coverage thresholds in package.json
 ```
 
 ### Pre-commit hook (optional)

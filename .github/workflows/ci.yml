@@ -78,3 +78,20 @@ jobs:
 
       - name: End-to-end smoke test
         run: node scripts/e2e-smoke.mjs
+
+  coverage:
+    needs: scan-secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Enforce c8 coverage thresholds
+        run: npm run test:coverage
